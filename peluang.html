@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data &amp; Peluang — MATHZONE</title>
+
+    <!-- Font UI & Font Pendukung Matematika -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX: Render Equation Pecahan Bertingkat, Sigma, Bar x, Kuartil, & Peluang -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="peluang.css" />
+
+    <!-- Penjaga cepat: wajib masuk lewat index.html -->
+    <script>
+      (function () {
+        try {
+          var sesi = JSON.parse(
+            localStorage.getItem("mathzone_session") || "null",
+          );
+          if (!sesi || !sesi.siswa_id || !sesi.token) {
+            window.location.replace("index.html?reason=required");
+          }
+        } catch (e) {
+          window.location.replace("index.html?reason=required");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Latar Belakang Bangun Datar Melayang -->
+    <div class="shapes-bg" aria-hidden="true">
+      <svg class="shape shape-triangle" viewBox="0 0 180 190">
+        <polygon points="22,95 148,25 152,172" class="shape-shadow" />
+        <polygon points="15,88 141,18 145,165" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-diamond" viewBox="0 0 210 180">
+        <polygon points="105,22 195,92 105,165 15,92" class="shape-shadow" />
+        <polygon points="105,10 195,80 105,153 15,80" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-pentagon" viewBox="0 0 200 200">
+        <polygon
+          points="65,24 172,44 186,148 92,192 26,112"
+          class="shape-shadow"
+        />
+        <polygon
+          points="55,16 162,36 176,140 82,184 16,104"
+          class="shape-fill"
+        />
+      </svg>
+      <svg class="shape shape-circle" viewBox="0 0 190 190">
+        <circle cx="100" cy="100" r="76" class="shape-shadow" />
+        <circle cx="90" cy="90" r="76" class="shape-fill" />
+      </svg>
+    </div>
+
+    <!-- Header Navigasi Atas -->
+    <header class="top-bar">
+      <a href="menu.html" class="back-btn" aria-label="Kembali ke Menu Materi"
+        >&larr; Menu</a
+      >
+
+      <div class="brand-logo">
+        <span class="main-title">MATHZONE</span>
+        <span class="sub-title">TOPIK 04 &bull; DATA &amp; PELUANG</span>
+      </div>
+
+      <div class="header-right">
+        <div
+          class="sync-status"
+          id="syncStatus"
+          title="Status koneksi ke Google Sheets"
+        >
+          <span class="sync-dot"></span>
+          <span id="syncText">Aktif</span>
+        </div>
+
+        <div class="student-chip">
+          <span class="student-avatar" id="studentAvatar" aria-hidden="true"
+            >M</span
+          >
+          <span class="student-name" id="studentNameText">Murid</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="page-wrapper">
+      <!-- Hero Ringkas -->
+      <section class="hero-card reveal">
+        <span class="topic-pill">MATERI POKOK 04</span>
+        <h1 class="page-title">DATA &amp; PELUANG</h1>
+        <p class="hero-desc">
+          Kuasai 4 sesi inti statistika &amp; peluang lengkap dengan kalkulator
+          latihan berangka acak di tiap sesi, lalu tutup persiapanmu lewat
+          <strong>KUIS 20 soal</strong> (10 cepat + 10 cerita).
+        </p>
+      </section>
+
+      <!-- Navigasi Tab Subbab (4 Sesi + 1 KUIS) -->
+      <nav
+        class="tab-nav reveal delay-1"
+        role="tablist"
+        aria-label="Pilih Subbab Data dan Peluang"
+      >
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          data-tab="data"
+        >
+          <span class="tab-num">1</span>
+          <span class="tab-label">Sajian Data</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="pemusatan"
+        >
+          <span class="tab-num">2</span>
+          <span class="tab-label">Pemusatan</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="penyebaran"
+        >
+          <span class="tab-num">3</span>
+          <span class="tab-label">Penyebaran</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="peluang"
+        >
+          <span class="tab-num">4</span>
+          <span class="tab-label">Peluang</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn tab-quiz"
+          role="tab"
+          aria-selected="false"
+          data-tab="kuis"
+        >
+          <span class="tab-num">&#9733;</span>
+          <span class="tab-label">KUIS (20)</span>
+        </button>
+      </nav>
+
+      <!-- ==========================================
+         TAB 1: MEMBACA & MENYAJIKAN DATA
+         ========================================== -->
+      <section class="tab-panel active" id="panel-data" role="tabpanel">
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 1</span>
+            <h2>Membaca &amp; Menyajikan Data</h2>
+            <p>
+              Menafsirkan tabel frekuensi, diagram batang, diagram garis, dan
+              menghitung bagian dari diagram lingkaran (derajat &amp; persen).
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Tabel Frekuensi</h3>
+              <p>
+                Menampilkan pasangan nilai atau kategori dengan banyaknya
+                kemunculan (<strong>frekuensi</strong>, \(f_i\)).
+              </p>
+              <div class="math-block">
+                $$N = f_1 + f_2 + \dots + f_k = \sum f_i$$
+              </div>
+              <p class="concept-note">
+                Banyak data yang memenuhi syarat (mis. nilai \(\ge 75\))
+                dihitung dengan menjumlahkan frekuensi kategori tersebut.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Diagram Batang &amp; Garis</h3>
+              <ul class="bullet-list">
+                <li>
+                  <strong>Diagram batang</strong> cocok untuk membandingkan
+                  jumlah antar kategori (nilai tertinggi, terendah, selisih).
+                </li>
+                <li>
+                  <strong>Diagram garis</strong> cocok untuk membaca
+                  <em>tren</em> kenaikan atau penurunan data dari waktu ke
+                  waktu.
+                </li>
+              </ul>
+              <p class="concept-note">
+                Selalu periksa <strong>skala sumbu tegak</strong> dan label
+                satuan sebelum menjumlah atau mengurangi data.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Diagram Lingkaran (Derajat)</h3>
+              <p>Satu lingkaran penuh bernilai \(360^\circ\).</p>
+              <div class="math-block">
+                $$\text{Banyak Data} = \frac{\text{Besar Sudut}}{360^\circ}
+                \times N$$
+              </div>
+              <div class="math-block">
+                $$\text{Sudut Juring} = \frac{\text{Banyak Data}}{N} \times
+                360^\circ$$
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Diagram Lingkaran (Persen)</h3>
+              <p>Satu lingkaran penuh bernilai \(100\%\).</p>
+              <div class="math-block">
+                $$\text{Banyak Data} = \frac{\text{Persen}}{100\%} \times N$$
+              </div>
+              <div class="math-block">
+                $$\text{Persen} = \frac{\text{Banyak Data}}{N} \times 100\%$$
+              </div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Diagram Lingkaran (Derajat):</strong> Dari \(60\) siswa,
+                juring basket membentuk sudut \(90^\circ\). Banyak siswa yang
+                gemar basket:
+              </p>
+              <div class="math-display">
+                $$\frac{90^\circ}{360^\circ} \times 60 = \frac{1}{4} \times 60 =
+                15\text{ siswa}$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Diagram Lingkaran (Persen):</strong> Jika \(35\%\) dari
+                \(80\) siswa memilih ekskul Pramuka, banyak anggotanya:
+              </p>
+              <div class="math-display">
+                $$\frac{35}{100} \times 80 = 28\text{ siswa}$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 1 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Membaca Tabel &amp; Diagram</h3>
+            </div>
+            <div class="mini-score" id="score-data">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="data">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="tabel">
+              Tabel / Batang
+            </button>
+            <button type="button" class="mode-pill" data-mode="derajat">
+              Lingkaran (\(^\circ\))
+            </button>
+            <button type="button" class="mode-pill" data-mode="persen">
+              Lingkaran (\(\%\))
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-data"></div>
+            <div class="calc-input-area" id="calc-input-data"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="data"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="data"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-data" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-next" data-goto="pemusatan">
+            Lanjut: Ukuran Pemusatan &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 2: UKURAN PEMUSATAN (MEAN, MEDIAN, MODUS)
+         ========================================== -->
+      <section class="tab-panel" id="panel-pemusatan" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 2</span>
+            <h2>Ukuran Pemusatan Data</h2>
+            <p>
+              Menentukan rata-rata (mean), nilai tengah (median), dan nilai
+              paling sering muncul (modus) untuk data tunggal maupun tabel
+              frekuensi.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Mean (Rata-rata Data Tunggal)</h3>
+              <p>Jumlah seluruh nilai data dibagi banyaknya data (\(n\)):</p>
+              <div class="math-block">
+                $$\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n} = \frac{\sum
+                x_i}{n}$$
+              </div>
+              <p class="concept-note">
+                Dari rata-rata bisa dicari jumlah total: \(\sum x_i = \bar{x}
+                \times n\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Mean Tabel &amp; Rata-rata Gabungan</h3>
+              <div class="math-block">
+                $$\bar{x} = \frac{\sum (x_i \cdot f_i)}{\sum f_i}$$
+              </div>
+              <div class="math-block">
+                $$\bar{x}_{\text{gab}} = \frac{n_1 \bar{x}_1 + n_2
+                \bar{x}_2}{n_1 + n_2}$$
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Median (\(Me\) &mdash; Nilai Tengah)</h3>
+              <p>
+                <strong>Wajib urutkan data</strong> dari kecil ke besar terlebih
+                dahulu!
+              </p>
+              <div class="math-list">
+                <div class="math-row">
+                  \(n\) ganjil: data ke-\(\frac{n + 1}{2}\)
+                </div>
+                <div class="math-row">
+                  \(n\) genap: \(\frac{x_{n/2} + x_{n/2 + 1}}{2}\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Modus (\(Mo\))</h3>
+              <p>
+                Nilai atau kategori yang
+                <strong>paling sering muncul</strong> (memiliki frekuensi
+                tertinggi).
+              </p>
+              <p class="concept-note">
+                Sebuah data bisa memiliki satu modus (unimodal), dua modus
+                (bimodal), atau tidak memiliki modus jika semua frekuensinya
+                sama.
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Data Nilai:</strong> \(7, 5, 8, 7, 9, 6\) (urutkan dulu
+                menjadi \(5, 6, 7, 7, 8, 9\), banyak data \(n = 6\)):
+              </p>
+              <div class="math-display">
+                $$\bar{x} = \frac{5 + 6 + 7 + 7 + 8 + 9}{6} = \frac{42}{6} = 7
+                \qquad|\qquad Me = \frac{7 + 7}{2} = 7 \qquad|\qquad Mo = 7$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Rata-rata Gabungan:</strong> Nilai rata-rata \(10\)
+                siswa putra \(70\), dan \(15\) siswa putri \(80\):
+              </p>
+              <div class="math-display">
+                $$\bar{x}_{\text{gab}} = \frac{10(70) + 15(80)}{10 + 15} =
+                \frac{700 + 1.200}{25} = \frac{1.900}{25} = 76$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 2 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Mean, Median &amp; Modus</h3>
+            </div>
+            <div class="mini-score" id="score-pemusatan">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="pemusatan">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="mean">
+              Mean
+            </button>
+            <button type="button" class="mode-pill" data-mode="median">
+              Median
+            </button>
+            <button type="button" class="mode-pill" data-mode="modus">
+              Modus
+            </button>
+            <button type="button" class="mode-pill" data-mode="gabungan">
+              Mean Tabel / Gabungan
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-pemusatan"></div>
+            <div class="calc-input-area" id="calc-input-pemusatan"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="pemusatan"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="pemusatan"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-pemusatan" hidden></div>
+          </div>
+
+          <!-- Alat Bantu Bebas: Kalkulator Statistik Data Tunggal -->
+          <div class="mini-tool">
+            <label for="stat-input"
+              ><strong>Coba data sendiri:</strong> Masukkan angka dipisahkan
+              koma untuk hitung otomatis mean, median, modus, jangkauan &amp;
+              kuartil</label
+            >
+            <div class="mini-tool-row">
+              <input
+                type="text"
+                id="stat-input"
+                class="mini-text-wide"
+                value="6, 8, 7, 5, 9, 7, 10"
+                placeholder="Contoh: 6, 8, 7, 5, 9"
+                aria-label="Daftar data angka dipisahkan koma"
+              />
+              <button type="button" class="btn-tool" id="stat-calc-btn">
+                Hitung Statistik
+              </button>
+            </div>
+            <div class="mini-tool-out" id="stat-out"></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="data">
+            &larr; Sajian Data
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="penyebaran">
+            Lanjut: Ukuran Penyebaran &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 3: UKURAN PENYEBARAN (JANGKAUAN & KUARTIL)
+         ========================================== -->
+      <section class="tab-panel" id="panel-penyebaran" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 3</span>
+            <h2>Ukuran Penyebaran Data</h2>
+            <p>
+              Mengukur sebaran data terurut melalui jangkauan (range), kuartil
+              (\(Q_1, Q_2, Q_3\)), hamparan, dan simpangan kuartil.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Jangkauan (Range / \(R\))</h3>
+              <p>
+                Selisih antara nilai terbesar dan nilai terkecil dalam
+                sekumpulan data:
+              </p>
+              <div class="math-block">
+                $$R = x_{\text{maks}} - x_{\text{min}}$$
+              </div>
+              <p class="concept-note">
+                Semakin besar nilai \(R\), semakin menyebar (beragam) data
+                tersebut.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Kuartil (\(Q_1,\; Q_2,\; Q_3\))</h3>
+              <p>
+                Tiga nilai pembagi yang membelah
+                <strong>data terurut</strong> menjadi 4 bagian sama banyak:
+              </p>
+              <ul class="bullet-list">
+                <li>
+                  <strong>\(Q_2\)</strong> (kuartil tengah) =
+                  <strong>median</strong> seluruh data.
+                </li>
+                <li>
+                  <strong>\(Q_1\)</strong> (kuartil bawah) = median belahan data
+                  kiri.
+                </li>
+                <li>
+                  <strong>\(Q_3\)</strong> (kuartil atas) = median belahan data
+                  kanan.
+                </li>
+              </ul>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Jangkauan Interkuartil (Hamparan / \(H\))</h3>
+              <p>Rentang tempat \(50\%\) data tengah berada:</p>
+              <div class="math-block">$$H = Q_3 - Q_1$$</div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Simpangan Kuartil (\(Q_d\))</h3>
+              <p>Setengah dari jangkauan interkuartil:</p>
+              <div class="math-block">$$Q_d = \frac{1}{2}(Q_3 - Q_1)$$</div>
+              <p class="concept-note">
+                Langkah cepat: cari \(Q_2\) dulu, baru cari \(Q_1\) dan \(Q_3\)
+                dari masing-masing sisi.
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Banyak Data Ganjil (\(n = 7\)):</strong> \(4,\;
+                \underbrace{5}_{Q_1},\; 6,\; \underbrace{7}_{Q_2},\; 8,\;
+                \underbrace{9}_{Q_3},\; 10\)
+              </p>
+              <div class="math-display">
+                $$R = 10 - 4 = 6 \qquad|\qquad H = Q_3 - Q_1 = 9 - 5 = 4
+                \qquad|\qquad Q_d = \frac{4}{2} = 2$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Banyak Data Genap (\(n = 8\)):</strong> \(3, 5, 6, 7
+                \;\big|\; 8, 9, 10, 12\)
+              </p>
+              <div class="math-display">
+                $$Q_1 = \frac{5 + 6}{2} = 5{,}5 \qquad|\qquad Q_2 = \frac{7 +
+                8}{2} = 7{,}5 \qquad|\qquad Q_3 = \frac{9 + 10}{2} = 9{,}5
+                \qquad|\qquad H = 9{,}5 - 5{,}5 = 4$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 3 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Jangkauan &amp; Kuartil</h3>
+            </div>
+            <div class="mini-score" id="score-penyebaran">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="penyebaran">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="jangkauan">
+              Jangkauan (\(R\))
+            </button>
+            <button type="button" class="mode-pill" data-mode="kuartil">
+              Kuartil (\(Q_1 / Q_3\))
+            </button>
+            <button type="button" class="mode-pill" data-mode="hamparan">
+              \(H\) &amp; \(Q_d\)
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-penyebaran"></div>
+            <div class="calc-input-area" id="calc-input-penyebaran"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="penyebaran"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="penyebaran"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-penyebaran" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="pemusatan">
+            &larr; Pemusatan
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="peluang">
+            Lanjut: Peluang &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 4: PELUANG TUNGGAL & FREKUENSI RELATIF
+         ========================================== -->
+      <section class="tab-panel" id="panel-peluang" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 4</span>
+            <h2>Peluang Kejadian Tunggal &amp; Frekuensi Relatif</h2>
+            <p>
+              Memahami ruang sampel, peluang teoretis, kejadian komplemen,
+              frekuensi relatif (empiris), dan frekuensi harapan.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Ruang Sampel Populer</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  1 koin: \(n(S) = 2\) &nbsp;|&nbsp; 2 koin: \(n(S) = 4\)
+                </div>
+                <div class="math-row">
+                  1 dadu: \(n(S) = 6\) &nbsp;|&nbsp; 2 dadu: \(n(S) = 36\)
+                </div>
+                <div class="math-row">
+                  1 dadu + 1 koin: \(n(S) = 6 \times 2 = 12\)
+                </div>
+                <div class="math-row">
+                  Kartu remi (tanpa joker): \(n(S) = 52\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Peluang Teoretis &amp; Komplemen</h3>
+              <div class="math-block">
+                $$P(A) = \frac{n(A)}{n(S)} \qquad \bigl(0 \le P(A) \le 1\bigr)$$
+              </div>
+              <div class="math-block">$$P(A^c) = 1 - P(A)$$</div>
+              <p class="concept-note">
+                \(P(A) = 0\) artinya mustahil terjadi, \(P(A) = 1\) artinya
+                pasti terjadi.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Frekuensi Relatif (Empiris)</h3>
+              <p>
+                Perbandingan antara banyaknya kejadian \(A\) muncul terhadap
+                total percobaan yang dilakukan:
+              </p>
+              <div class="math-block">$$f_r(A) = \frac{f(A)}{N}$$</div>
+              <p class="concept-note">
+                Semakin banyak percobaan \(N\), nilai \(f_r(A)\) makin mendekati
+                peluang teoretis \(P(A)\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Frekuensi Harapan (\(F_h\))</h3>
+              <p>
+                Perkiraan berapa kali kejadian \(A\) akan muncul jika percobaan
+                dilakukan \(N\) kali:
+              </p>
+              <div class="math-block">$$F_h(A) = P(A) \times N$$</div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Peluang Teoretis:</strong> Pada pelemparan 1 dadu,
+                peluang muncul mata dadu bilangan prima (\(\{2, 3, 5\}\)):
+              </p>
+              <div class="math-display">
+                $$P(\text{prima}) = \frac{3}{6} = \frac{1}{2} \qquad|\qquad F_h
+                \text{ dari } 60\text{ lemparan} = \frac{1}{2} \times 60 =
+                30\text{ kali}$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Frekuensi Relatif:</strong> Sebuah koin dilempar \(40\)
+                kali dan muncul gambar sebanyak \(18\) kali:
+              </p>
+              <div class="math-display">
+                $$f_r(\text{gambar}) = \frac{18}{40} = \frac{9}{20} = 0{,}45$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 4 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Peluang &amp; Frekuensi Relatif</h3>
+            </div>
+            <div class="mini-score" id="score-peluang">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="peluang">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="teoretis">
+              Peluang Teoretis
+            </button>
+            <button type="button" class="mode-pill" data-mode="komplemen">
+              Komplemen
+            </button>
+            <button type="button" class="mode-pill" data-mode="relatif">
+              Frekuensi Relatif
+            </button>
+            <button type="button" class="mode-pill" data-mode="harapan">
+              Frekuensi Harapan
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-peluang"></div>
+            <div class="calc-input-area" id="calc-input-peluang"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="peluang"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="peluang"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-peluang" hidden></div>
+          </div>
+
+          <!-- Alat Bantu Bebas: Simulator Lempar Dadu (Frekuensi Relatif vs Peluang Teoretis) -->
+          <div class="mini-tool">
+            <label for="dice-rolls"
+              ><strong>Simulator Visual Lempar Dadu:</strong> Lihat bagaimana
+              frekuensi relatif mendekati peluang teoretis \(\frac{1}{6} \approx
+              16{,}7\%\)</label
+            >
+            <div class="mini-tool-grid">
+              <div class="mini-field">
+                <span class="mini-field-label">Jumlah Lemparan</span>
+                <select id="dice-rolls">
+                  <option value="12">12 kali</option>
+                  <option value="30" selected>30 kali</option>
+                  <option value="60">60 kali</option>
+                  <option value="120">120 kali</option>
+                </select>
+              </div>
+              <button type="button" class="btn-tool" id="dice-sim-btn">
+                Lempar Dadu!
+              </button>
+              <button type="button" class="btn-tool-ghost" id="dice-reset-btn">
+                Reset
+              </button>
+            </div>
+            <div class="dice-sim-stage">
+              <svg
+                id="dice-svg"
+                viewBox="0 0 320 190"
+                class="chart-svg"
+                role="img"
+                aria-label="Grafik batang hasil simulasi lempar dadu"
+              ></svg>
+              <div class="mini-tool-out" id="dice-out"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="penyebaran">
+            &larr; Penyebaran
+          </button>
+          <button type="button" class="btn-nav btn-quiz-go" data-goto="kuis">
+            Mulai KUIS (20 Soal) &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 5: KUIS GABUNGAN (20 SOAL)
+         10 SOAL CEPAT + 10 SOAL CERITA
+         ========================================== -->
+      <section class="tab-panel" id="panel-kuis" role="tabpanel" hidden>
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <span class="topic-pill"
+              >EVALUASI AKHIR &bull; DATA &amp; PELUANG</span
+            >
+            <h2>KUIS GABUNGAN (20 SOAL)</h2>
+            <p>
+              Gabungan semua sesi statistika &amp; peluang:
+              <strong>10 Soal Cepat</strong> untuk ketelitian rumus &amp;
+              <strong>10 Soal Cerita</strong> untuk analisis masalah nyata.
+              Angka selalu baru setiap kali diacak!
+            </p>
+
+            <div class="quiz-meta-bar">
+              <span class="meta-pill" id="bestScorePill"
+                >Skor Terbaik: Belum ada</span
+              >
+              <span class="meta-pill" id="answeredCountPill"
+                >Terjawab: 0 / 20</span
+              >
+              <button type="button" class="btn-regen" id="btnAcakUlangKuis">
+                &#x21bb; Paket Soal Baru
+              </button>
+            </div>
+          </div>
+
+          <form id="quizForm" novalidate>
+            <!-- Bagian A: 10 Soal Cepat -->
+            <div class="quiz-part-header">
+              <span class="part-badge">BAGIAN A</span>
+              <h3>10 Soal Cepat</h3>
+              <span class="part-range">No. 1 &ndash; 10</span>
+            </div>
+            <div class="quiz-list" id="quizCepatList"></div>
+
+            <!-- Bagian B: 10 Soal Cerita -->
+            <div class="quiz-part-header part-b">
+              <span class="part-badge badge-b">BAGIAN B</span>
+              <h3>10 Soal Cerita</h3>
+              <span class="part-range">No. 11 &ndash; 20</span>
+            </div>
+            <div class="quiz-list" id="quizCeritaList"></div>
+
+            <div class="quiz-footer">
+              <button type="submit" class="btn-submit-quiz" id="submitQuizBtn">
+                PERIKSA &amp; SIMPAN NILAI
+              </button>
+              <button
+                type="button"
+                class="btn-retake-quiz"
+                id="retakeQuizBtn"
+                hidden
+              >
+                ULANGI KUIS (SOAL BARU)
+              </button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="quizResultPanel" hidden></div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="peluang">
+            &larr; Kembali ke Sesi 4
+          </button>
+          <a href="menu.html" class="btn-nav btn-home">Kembali ke Menu Utama</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Notifikasi Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script defer src="peluang.js"></script>
+  </body>
+</html>

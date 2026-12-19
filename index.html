@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk — MATHZONE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Latar Belakang Bangun Datar Melayang -->
+    <div class="shapes-bg" aria-hidden="true">
+      <svg class="shape shape-triangle" viewBox="0 0 180 190">
+        <polygon points="22,95 148,25 152,172" class="shape-shadow" />
+        <polygon points="15,88 141,18 145,165" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-diamond" viewBox="0 0 210 180">
+        <polygon points="105,22 195,92 105,165 15,92" class="shape-shadow" />
+        <polygon points="105,10 195,80 105,153 15,80" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-pentagon" viewBox="0 0 200 200">
+        <polygon
+          points="65,24 172,44 186,148 92,192 26,112"
+          class="shape-shadow"
+        />
+        <polygon
+          points="55,16 162,36 176,140 82,184 16,104"
+          class="shape-fill"
+        />
+      </svg>
+      <svg class="shape shape-circle" viewBox="0 0 190 190">
+        <circle cx="100" cy="100" r="76" class="shape-shadow" />
+        <circle cx="90" cy="90" r="76" class="shape-fill" />
+      </svg>
+    </div>
+
+    <!-- Halaman Login Utama -->
+    <main class="login-page">
+      <div class="login-wrapper">
+        <!-- Logo & Identitas -->
+        <header class="brand reveal">
+          <span class="lock-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2.5" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+            AKSES KHUSUS MURID
+          </span>
+          <h1 class="brand-title">MATHZONE</h1>
+          <p class="brand-sub">
+            Masukkan nama &amp; password untuk mulai belajar
+          </p>
+        </header>
+
+        <!-- Kartu Form Nama & Password -->
+        <section
+          class="login-card reveal delay-1"
+          id="loginCard"
+          aria-label="Formulir Masuk"
+        >
+          <form id="loginForm" class="login-form" novalidate>
+            <!-- Input Nama -->
+            <div class="field-group">
+              <label for="inputNama">Nama</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="inputNama"
+                  name="nama"
+                  placeholder="Ketik namamu"
+                  autocomplete="username"
+                  maxlength="40"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Input Password -->
+            <div class="field-group">
+              <label for="inputPass">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="5" y="11" width="14" height="10" rx="2.5" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
+                </span>
+                <input
+                  type="password"
+                  id="inputPass"
+                  name="password"
+                  placeholder="Ketik password"
+                  autocomplete="current-password"
+                  maxlength="40"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass"
+                  id="togglePass"
+                  aria-label="Tampilkan password"
+                  aria-pressed="false"
+                >
+                  <!-- Ikon Mata Terbuka -->
+                  <svg id="iconEyeOpen" viewBox="0 0 24 24">
+                    <path
+                      d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <!-- Ikon Mata Tertutup -->
+                  <svg id="iconEyeClosed" viewBox="0 0 24 24" hidden>
+                    <path d="M3 3l18 18" />
+                    <path
+                      d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6.2 0 10 6 10 6a16.8 16.8 0 0 1-3.1 3.9"
+                    />
+                    <path
+                      d="M6.4 6.7A16.5 16.5 0 0 0 2 12s3.8 6 10 6a9.6 9.6 0 0 0 3.7-.7"
+                    />
+                    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pesan Status / Error -->
+            <div class="alert-box" id="alertBox" role="alert" hidden></div>
+
+            <!-- Tombol Masuk -->
+            <button type="submit" class="btn-submit" id="btnSubmit">
+              <span id="btnText">Masuk &rarr;</span>
+              <span class="spinner" id="btnSpinner" hidden></span>
+            </button>
+          </form>
+
+          <p class="helper-text">
+            Lupa atau belum punya password? Hubungi tutor.
+          </p>
+          <p><a href="admin.html">klik disini</a></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

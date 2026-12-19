@@ -1,0 +1,536 @@
+:root {
+  --primary-orange: #fe5900;
+  --primary-dark: #d94b00;
+  --bg-cream: #fcf8d2;
+  --input-yellow: #ffcb32;
+  --shape-yellow: #ffe17d;
+  --shape-border: #ce8585;
+  --card-bg: #fffdf0;
+  --text-dark: #432818;
+  --text-muted: #7b533b;
+  --success-green: #1e8e3e;
+  --success-bg: #e6f4ea;
+  --error-red: #c5221f;
+  --error-bg: #fce8e6;
+  --warn-amber: #92400e;
+  --warn-bg: #fef3c7;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(
+    rgba(254, 89, 0, 0.13) 1.6px,
+    transparent 1.6px
+  );
+  background-size: 28px 28px;
+  font-family: "Fredoka", sans-serif;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   LATAR BELAKANG BANGUN DATAR MELAYANG
+   ========================================= */
+.shapes-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  opacity: 0.62;
+  will-change: transform;
+}
+
+.shape-fill {
+  fill: var(--shape-yellow);
+  stroke: var(--shape-border);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+.shape-shadow {
+  fill: var(--shape-border);
+  stroke: var(--shape-border);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+.shape-triangle {
+  width: clamp(92px, 14vw, 180px);
+  top: 9%;
+  left: 3%;
+  animation: floatA 9s ease-in-out infinite;
+}
+
+.shape-diamond {
+  width: clamp(106px, 15.5vw, 205px);
+  top: 7%;
+  right: 3%;
+  animation: floatB 10.5s ease-in-out infinite;
+}
+
+.shape-pentagon {
+  width: clamp(98px, 14vw, 190px);
+  bottom: 9%;
+  right: 4%;
+  animation: floatA 9.5s ease-in-out infinite 1s;
+}
+
+.shape-circle {
+  width: clamp(98px, 14vw, 185px);
+  bottom: 7%;
+  left: 4%;
+  animation: floatB 8.5s ease-in-out infinite reverse;
+}
+
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(6deg);
+  }
+}
+
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 16px, 0) rotate(-6deg);
+  }
+}
+
+/* =========================================
+   LAYOUT TENGAH RESPONSIF
+   ========================================= */
+.login-page {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 1.5rem);
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 425px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+/* Animasi Masuk */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  animation: fadeUp 0.7s var(--ease-smooth) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   HEADER BRAND
+   ========================================= */
+.brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background-color: var(--input-yellow);
+  border: 2.5px solid var(--primary-orange);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.65px;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+}
+
+.lock-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--primary-orange);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-title {
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(2.55rem, 9vw, 3.6rem);
+  color: var(--primary-orange);
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-shadow: 0 5px 0 rgba(254, 89, 0, 0.16);
+}
+
+.brand-sub {
+  font-size: clamp(0.92rem, 2.5vw, 1.02rem);
+  color: var(--text-muted);
+  font-weight: 500;
+  max-width: 310px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   KARTU LOGIN
+   ========================================= */
+.login-card {
+  width: 100%;
+  background-color: var(--card-bg);
+  border: 4.5px solid var(--primary-orange);
+  border-radius: 26px;
+  padding: clamp(1.35rem, 4.5vw, 1.95rem);
+  box-shadow: 0 9px 0 rgba(254, 89, 0, 0.2);
+  transition:
+    transform 0.35s var(--ease-smooth),
+    opacity 0.35s ease;
+}
+
+.login-card.shake {
+  animation: gentleShake 0.42s ease;
+}
+
+.login-card.leaving {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.97);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.field-group label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  padding-left: 0.25rem;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--primary-orange);
+}
+
+.input-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 54px;
+  background-color: #fff;
+  border: 3px solid var(--primary-orange);
+  border-radius: 15px;
+  padding: 0 1rem 0 2.75rem;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  outline: none;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s var(--ease-smooth),
+    border-color 0.2s ease;
+}
+
+.input-wrap input#inputPass {
+  padding-right: 3rem;
+}
+
+.input-wrap input::placeholder {
+  color: #b5927c;
+  font-weight: 500;
+}
+
+.input-wrap input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(254, 89, 0, 0.2);
+}
+
+.input-wrap input.invalid {
+  border-color: var(--error-red);
+}
+
+/* Tombol Lihat / Sembunyikan Password */
+.toggle-pass {
+  position: absolute;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.toggle-pass:hover {
+  background-color: #fff2c6;
+  color: var(--primary-orange);
+}
+
+.toggle-pass svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Alert Box Inline */
+.alert-box {
+  border-radius: 13px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.89rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  animation: popIn 0.25s var(--ease-smooth);
+}
+
+.alert-box[hidden] {
+  display: none;
+}
+
+.alert-box.error {
+  background-color: var(--error-bg);
+  border: 2.5px solid var(--error-red);
+  color: var(--error-red);
+}
+
+.alert-box.warn {
+  background-color: var(--warn-bg);
+  border: 2.5px solid #f59e0b;
+  color: var(--warn-amber);
+}
+
+.alert-box.success {
+  background-color: var(--success-bg);
+  border: 2.5px solid var(--success-green);
+  color: var(--success-green);
+}
+
+/* Tombol Submit */
+.btn-submit {
+  width: 100%;
+  height: 56px;
+  margin-top: 0.25rem;
+  background-color: var(--primary-orange);
+  color: #fff;
+  border: 3px solid var(--primary-orange);
+  border-radius: 16px;
+  font-family: "Caprasimo", cursive;
+  font-size: 1.25rem;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 5px 0 var(--primary-dark);
+  transition:
+    transform 0.18s var(--ease-smooth),
+    box-shadow 0.18s var(--ease-smooth),
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #ff6b1c;
+  border-color: #ff6b1c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--primary-dark);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--primary-dark);
+}
+
+.btn-submit:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+.btn-submit.btn-ok {
+  background-color: var(--success-green);
+  border-color: var(--success-green);
+  box-shadow: 0 5px 0 #13612b;
+  opacity: 1;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.helper-text {
+  margin-top: 1.15rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* =========================================
+   RESPONSIVE DI LAYAR KECIL / HP
+   ========================================= */
+@media (max-width: 480px) {
+  .login-card {
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  .shape {
+    opacity: 0.38;
+  }
+
+  .shape-triangle {
+    left: -18px;
+    top: 4%;
+  }
+
+  .shape-diamond {
+    right: -24px;
+    top: 3%;
+  }
+
+  .shape-circle {
+    left: -20px;
+    bottom: 2%;
+  }
+
+  .shape-pentagon {
+    right: -18px;
+    bottom: 3%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

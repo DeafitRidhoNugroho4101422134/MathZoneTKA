@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aljabar — MATHZONE</title>
+
+    <!-- Font UI & Font Pendukung Matematika -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX: Render Equation Pecahan Bertingkat, Pangkat, SPLDV, & Deret -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="aljabar.css" />
+
+    <!-- Penjaga cepat: wajib masuk lewat index.html -->
+    <script>
+      (function () {
+        try {
+          var sesi = JSON.parse(
+            localStorage.getItem("mathzone_session") || "null",
+          );
+          if (!sesi || !sesi.siswa_id || !sesi.token) {
+            window.location.replace("index.html?reason=required");
+          }
+        } catch (e) {
+          window.location.replace("index.html?reason=required");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Latar Belakang Bangun Datar Melayang -->
+    <div class="shapes-bg" aria-hidden="true">
+      <svg class="shape shape-triangle" viewBox="0 0 180 190">
+        <polygon points="22,95 148,25 152,172" class="shape-shadow" />
+        <polygon points="15,88 141,18 145,165" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-diamond" viewBox="0 0 210 180">
+        <polygon points="105,22 195,92 105,165 15,92" class="shape-shadow" />
+        <polygon points="105,10 195,80 105,153 15,80" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-pentagon" viewBox="0 0 200 200">
+        <polygon
+          points="65,24 172,44 186,148 92,192 26,112"
+          class="shape-shadow"
+        />
+        <polygon
+          points="55,16 162,36 176,140 82,184 16,104"
+          class="shape-fill"
+        />
+      </svg>
+      <svg class="shape shape-circle" viewBox="0 0 190 190">
+        <circle cx="100" cy="100" r="76" class="shape-shadow" />
+        <circle cx="90" cy="90" r="76" class="shape-fill" />
+      </svg>
+    </div>
+
+    <!-- Header Navigasi Atas -->
+    <header class="top-bar">
+      <a href="menu.html" class="back-btn" aria-label="Kembali ke Menu Materi"
+        >&larr; Menu</a
+      >
+
+      <div class="brand-logo">
+        <span class="main-title">MATHZONE</span>
+        <span class="sub-title">TOPIK 02 &bull; ALJABAR</span>
+      </div>
+
+      <div class="header-right">
+        <div
+          class="sync-status"
+          id="syncStatus"
+          title="Status koneksi ke Google Sheets"
+        >
+          <span class="sync-dot"></span>
+          <span id="syncText">Aktif</span>
+        </div>
+
+        <div class="student-chip">
+          <span class="student-avatar" id="studentAvatar" aria-hidden="true"
+            >M</span
+          >
+          <span class="student-name" id="studentNameText">Murid</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="page-wrapper">
+      <!-- Hero Ringkas -->
+      <section class="hero-card reveal">
+        <span class="topic-pill">MATERI POKOK 02</span>
+        <h1 class="page-title">ALJABAR</h1>
+        <p class="hero-desc">
+          Kuasai 5 sesi inti aljabar lengkap dengan kalkulator latihan berangka
+          acak di tiap sesi, lalu uji kemampuan lewat
+          <strong>KUIS 20 soal</strong> (10 cepat + 10 cerita).
+        </p>
+      </section>
+
+      <!-- Navigasi Tab Subbab (5 Sesi + 1 KUIS) -->
+      <nav
+        class="tab-nav reveal delay-1"
+        role="tablist"
+        aria-label="Pilih Subbab Aljabar"
+      >
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          data-tab="operasi"
+        >
+          <span class="tab-num">1</span>
+          <span class="tab-label">Bentuk Aljabar</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="plsv"
+        >
+          <span class="tab-num">2</span>
+          <span class="tab-label">PLSV &amp; PtLSV</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="spldv"
+        >
+          <span class="tab-num">3</span>
+          <span class="tab-label">SPLDV</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="fungsi"
+        >
+          <span class="tab-num">4</span>
+          <span class="tab-label">Relasi &amp; Fungsi</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="barisan"
+        >
+          <span class="tab-num">5</span>
+          <span class="tab-label">Barisan &amp; Deret</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn tab-quiz"
+          role="tab"
+          aria-selected="false"
+          data-tab="kuis"
+        >
+          <span class="tab-num">&#9733;</span>
+          <span class="tab-label">KUIS (20)</span>
+        </button>
+      </nav>
+
+      <!-- ==========================================
+         TAB 1: OPERASI BENTUK ALJABAR
+         ========================================== -->
+      <section class="tab-panel active" id="panel-operasi" role="tabpanel">
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 1</span>
+            <h2>Operasi Bentuk Aljabar</h2>
+            <p>
+              Mengenal suku sejenis, operasi tambah/kurang, sifat distributif,
+              perkalian dua suku, dan substitusi nilai.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Unsur &amp; Suku Sejenis</h3>
+              <p>
+                Pada bentuk \(3x^2 - 5x + 7\): koefisien \(x^2\) adalah \(3\),
+                koefisien \(x\) adalah \(-5\), variabelnya \(x\), dan
+                konstantanya \(7\).
+              </p>
+              <p class="concept-note">
+                <strong>Suku sejenis</strong> memiliki variabel dan pangkat yang
+                persis sama. Contoh: \(4x\) dan \(-2x\) sejenis; \(4x\) dan
+                \(4x^2\) berbeda.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Penjumlahan &amp; Pengurangan</h3>
+              <p>
+                Hanya suku yang sejenis yang dapat dijumlahkan atau dikurangkan:
+              </p>
+              <div class="math-block">$$ax + bx = (a + b)x$$</div>
+              <p class="concept-note">
+                Hati-hati tanda negatif di depan kurung: \(-(a - b) = -a + b\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Perkalian &amp; Bentuk Istimewa</h3>
+              <div class="math-list">
+                <div class="math-row">\(a(b + c) = ab + ac\)</div>
+                <div class="math-row">
+                  \((x + p)(x + q) = x^2 + (p + q)x + pq\)
+                </div>
+                <div class="math-row">\((a + b)(a - b) = a^2 - b^2\)</div>
+                <div class="math-row">\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Pembagian &amp; Pecahan Aljabar</h3>
+              <p>Bagi koefisien dan kurangi pangkat variabel yang sama:</p>
+              <div class="math-block">
+                $$\frac{ax^m}{bx^n} = \frac{a}{b}\,x^{m - n}$$
+              </div>
+              <div class="math-block">
+                $$\frac{a}{x} + \frac{b}{y} = \frac{ay + bx}{xy}$$
+              </div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p><strong>Distributif &amp; Suku Sejenis:</strong></p>
+              <div class="math-display">
+                $$3(2x - 4) - (x - 5) = 6x - 12 - x + 5 = 5x - 7$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p><strong>Perkalian Dua Suku:</strong></p>
+              <div class="math-display">
+                $$(2x + 3)(x - 4) = 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 1 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Operasi Bentuk Aljabar</h3>
+            </div>
+            <div class="mini-score" id="score-operasi">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="operasi">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="sejenis">
+              Tambah/Kurang
+            </button>
+            <button type="button" class="mode-pill" data-mode="kali">
+              Perkalian
+            </button>
+            <button type="button" class="mode-pill" data-mode="substitusi">
+              Substitusi
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-operasi"></div>
+            <div class="calc-input-area" id="calc-input-operasi"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="operasi"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="operasi"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-operasi" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-next" data-goto="plsv">
+            Lanjut: PLSV &amp; PtLSV &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 2: PLSV & PtLSV
+         ========================================== -->
+      <section class="tab-panel" id="panel-plsv" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 2</span>
+            <h2>Persamaan &amp; Pertidaksamaan Linear Satu Variabel</h2>
+            <p>
+              Mencari nilai \(x\) pada persamaan (PLSV) dan himpunan
+              penyelesaian pada pertidaksamaan (PtLSV).
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Bentuk Umum PLSV</h3>
+              <div class="math-block">$$ax + b = c \qquad (a \neq 0)$$</div>
+              <p>
+                Kumpulkan suku bervariabel di satu ruas dan konstanta di ruas
+                lainnya dengan operasi kebalikan (\(+\leftrightarrow -\),
+                \(\times\leftrightarrow\div\)).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. PLSV Bentuk Pecahan</h3>
+              <p>
+                Kalikan kedua ruas dengan
+                <strong>KPK semua penyebut</strong> supaya tidak ada pecahan
+                lagi:
+              </p>
+              <div class="math-block">
+                $$\frac{x}{2} + \frac{x}{3} = 5 \xrightarrow{\times 6} 3x + 2x =
+                30 \implies x = 6$$
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Simbol Pertidaksamaan (PtLSV)</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  \(\lt\) : kurang dari &nbsp;|&nbsp; \(\gt\) : lebih dari
+                </div>
+                <div class="math-row">\(\le\) : paling banyak / maksimal</div>
+                <div class="math-row">
+                  \(\ge\) : minimal / sekurang-kurangnya
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Aturan Emas PtLSV</h3>
+              <p>
+                Bila kedua ruas
+                <strong>dikali atau dibagi bilangan negatif</strong>, tanda
+                pertidaksamaan <strong>WAJIB dibalik</strong>.
+              </p>
+              <div class="math-block">
+                $$-2x \gt 8 \implies x \lt \frac{8}{-2} \implies x \lt -4$$
+              </div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p><strong>PLSV:</strong> Selesaikan persamaan berikut:</p>
+              <div class="math-display">
+                $$3(x - 2) = x + 4 \implies 3x - 6 = x + 4 \implies 2x = 10
+                \implies x = 5$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>PtLSV:</strong> Perhatikan pembalikan tanda saat membagi
+                dengan \(-2\):
+              </p>
+              <div class="math-display">
+                $$5 - 2x \le 11 \implies -2x \le 6 \implies x \ge -3$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 2 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji PLSV &amp; PtLSV</h3>
+            </div>
+            <div class="mini-score" id="score-plsv">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="plsv">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="plsv_dasar">
+              PLSV
+            </button>
+            <button type="button" class="mode-pill" data-mode="plsv_pecahan">
+              PLSV Pecahan
+            </button>
+            <button type="button" class="mode-pill" data-mode="ptlsv">
+              PtLSV
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-plsv"></div>
+            <div class="calc-input-area" id="calc-input-plsv"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="plsv"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="plsv"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-plsv" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="operasi">
+            &larr; Bentuk Aljabar
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="spldv">
+            Lanjut: SPLDV &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 3: SPLDV
+         ========================================== -->
+      <section class="tab-panel" id="panel-spldv" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 3</span>
+            <h2>Sistem Persamaan Linear Dua Variabel (SPLDV)</h2>
+            <p>
+              Menemukan pasangan nilai \((x, y)\) yang memenuhi dua persamaan
+              linear sekaligus.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Bentuk Umum SPLDV</h3>
+              <div class="math-block">
+                $$\begin{cases} a_1 x + b_1 y = c_1 \\ a_2 x + b_2 y = c_2
+                \end{cases}$$
+              </div>
+              <p class="concept-note">
+                Himpunan penyelesaian ditulis sebagai pasangan terurut \((x,
+                y)\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Metode Substitusi</h3>
+              <p>
+                Ubah salah satu persamaan menjadi bentuk \(y = \dots\) atau \(x
+                = \dots\), lalu masukkan ke persamaan lainnya.
+              </p>
+              <p class="concept-note">
+                Cocok jika ada koefisien bernilai \(1\) atau \(-1\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Metode Eliminasi</h3>
+              <p>Samakan koefisien salah satu variabel, lalu:</p>
+              <ul class="bullet-list">
+                <li>
+                  Tanda <strong>sama</strong> (\(+\) &amp; \(+\) atau \(-\)
+                  &amp; \(-\)): <strong>kurangi</strong> kedua persamaan.
+                </li>
+                <li>
+                  Tanda <strong>beda</strong> (\(+\) &amp; \(-\)):
+                  <strong>jumlahkan</strong> kedua persamaan.
+                </li>
+              </ul>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Strategi Soal Cerita</h3>
+              <ol class="step-list">
+                <li>
+                  Buat pemisalan, mis. \(x =\) harga buku, \(y =\) harga pena.
+                </li>
+                <li>Susun dua persamaan sesuai kalimat soal.</li>
+                <li>Pakai eliminasi lalu substitusi agar paling cepat.</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <p>Tentukan penyelesaian dari sistem persamaan berikut:</p>
+            <div class="math-display">
+              $$\begin{cases} 2x + y = 11 \\ x - y = 1 \end{cases}$$
+            </div>
+            <p>
+              Eliminasi \(y\) dengan <strong>menjumlahkan</strong> kedua
+              persamaan:
+            </p>
+            <div class="math-display">
+              $$(2x + y) + (x - y) = 11 + 1 \implies 3x = 12 \implies x = 4$$
+            </div>
+            <p>Substitusi \(x = 4\) ke \(x - y = 1\):</p>
+            <div class="math-display">
+              $$4 - y = 1 \implies y = 3 \qquad \therefore\; (x, y) = (4, 3)$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 3 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Eliminasi &amp; Substitusi SPLDV</h3>
+            </div>
+            <div class="mini-score" id="score-spldv">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="spldv">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="cari_xy">
+              Cari (x, y)
+            </button>
+            <button type="button" class="mode-pill" data-mode="kombinasi">
+              Nilai px + qy
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-spldv"></div>
+            <div class="calc-input-area" id="calc-input-spldv"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="spldv"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="spldv"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-spldv" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="plsv">
+            &larr; PLSV &amp; PtLSV
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="fungsi">
+            Lanjut: Relasi &amp; Fungsi &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 4: RELASI & FUNGSI
+         ========================================== -->
+      <section class="tab-panel" id="panel-fungsi" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 4</span>
+            <h2>Relasi &amp; Fungsi</h2>
+            <p>
+              Membedakan relasi dan fungsi, membaca domain/kodomain/range,
+              menghitung nilai fungsi, hingga menyusun rumus \(f(x)\).
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Relasi vs Fungsi</h3>
+              <p>
+                <strong>Relasi</strong> memasangkan anggota himpunan \(A\) ke
+                \(B\) secara bebas.
+              </p>
+              <p>
+                <strong>Fungsi (pemetaan)</strong> wajib memasangkan
+                <strong>setiap</strong> anggota \(A\) ke
+                <strong>tepat satu</strong> anggota \(B\).
+              </p>
+              <div class="math-block">
+                $$\text{Banyak fungsi } A \to B = \bigl[n(B)\bigr]^{n(A)}$$
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Domain, Kodomain &amp; Range</h3>
+              <ul class="bullet-list">
+                <li><strong>Domain</strong>: daerah asal (himpunan \(A\)).</li>
+                <li>
+                  <strong>Kodomain</strong>: daerah kawan (himpunan \(B\)).
+                </li>
+                <li>
+                  <strong>Range</strong>: daerah hasil (anggota \(B\) yang punya
+                  pasangan).
+                </li>
+              </ul>
+              <p class="concept-note">
+                Jika \(n(A) = n(B) = n\), banyak korespondensi satu-satu =
+                \(n!\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Notasi &amp; Nilai Fungsi</h3>
+              <div class="math-block">
+                $$f : x \mapsto ax + b \quad\Longleftrightarrow\quad f(x) = ax +
+                b$$
+              </div>
+              <p>
+                Untuk mencari \(f(k)\), ganti setiap \(x\) dengan angka \(k\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Menyusun Rumus Fungsi Linear</h3>
+              <p>
+                Jika diketahui \(f(p)\) dan \(f(q)\) pada \(f(x) = ax + b\):
+              </p>
+              <div class="math-block">$$a = \frac{f(q) - f(p)}{q - p}$$</div>
+              <p class="concept-note">
+                Lalu substitusi nilai \(a\) ke \(f(p) = ap + b\) untuk mendapat
+                \(b\).
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Nilai &amp; Prapeta Fungsi:</strong> Diketahui \(f(x) =
+                3x - 5\).
+              </p>
+              <div class="math-display">$$f(4) = 3(4) - 5 = 12 - 5 = 7$$</div>
+              <div class="math-display">
+                $$f(k) = 10 \implies 3k - 5 = 10 \implies 3k = 15 \implies k =
+                5$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Banyak Pemetaan:</strong> Jika \(n(A) = 3\) dan \(n(B) =
+                2\), banyak fungsi dari \(A\) ke \(B\):
+              </p>
+              <div class="math-display">$$n(B)^{n(A)} = 2^3 = 8$$</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 4 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Relasi &amp; Fungsi</h3>
+            </div>
+            <div class="mini-score" id="score-fungsi">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="fungsi">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="nilai_fx">
+              Nilai f(x)
+            </button>
+            <button type="button" class="mode-pill" data-mode="prapeta">
+              Cari x
+            </button>
+            <button type="button" class="mode-pill" data-mode="rumus_fx">
+              Cari a &amp; b
+            </button>
+            <button type="button" class="mode-pill" data-mode="banyak">
+              Banyak Fungsi
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-fungsi"></div>
+            <div class="calc-input-area" id="calc-input-fungsi"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="fungsi"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="fungsi"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-fungsi" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="spldv">
+            &larr; SPLDV
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="barisan">
+            Lanjut: Barisan &amp; Deret &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 5: BARISAN & DERET BERHINGGA
+         ========================================== -->
+      <section class="tab-panel" id="panel-barisan" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 5</span>
+            <h2>Barisan &amp; Deret Berhingga</h2>
+            <p>
+              Menentukan suku ke-\(n\) (\(U_n\)) dan jumlah \(n\) suku pertama
+              (\(S_n\)) untuk pola aritmetika maupun geometri.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Barisan Aritmetika</h3>
+              <p>
+                Selisih dua suku berurutan selalu tetap (\(b = U_2 - U_1\)):
+              </p>
+              <div class="math-block">$$U_n = a + (n - 1)b$$</div>
+              <p class="concept-note">
+                \(a =\) suku pertama (\(U_1\)), \(b =\) beda, \(n =\) urutan
+                suku.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Deret Aritmetika (\(S_n\))</h3>
+              <p>Jumlah \(n\) suku pertama berhingga:</p>
+              <div class="math-block">$$S_n = \frac{n}{2}(a + U_n)$$</div>
+              <div class="math-block">
+                $$S_n = \frac{n}{2}\bigl(2a + (n - 1)b\bigr)$$
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Barisan Geometri</h3>
+              <p>
+                Perbandingan (pengali) antar suku tetap (\(r =
+                \frac{U_2}{U_1}\)):
+              </p>
+              <div class="math-block">$$U_n = a \cdot r^{n - 1}$$</div>
+              <p class="concept-note">
+                Berhati-hati: pangkatnya adalah \(n - 1\), bukan \(n\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Deret Geometri Berhingga (\(S_n\))</h3>
+              <div class="math-block">
+                $$S_n = \frac{a(r^n - 1)}{r - 1} \quad (r \gt 1)$$
+              </div>
+              <div class="math-block">
+                $$S_n = \frac{a(1 - r^n)}{1 - r} \quad (r \lt 1)$$
+              </div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Aritmetika:</strong> \(3, 7, 11, 15, \dots\) (\(a = 3,\;
+                b = 4\)). Cari \(U_{10}\) dan \(S_{10}\):
+              </p>
+              <div class="math-display">
+                $$U_{10} = 3 + (10 - 1) \times 4 = 3 + 36 = 39$$
+              </div>
+              <div class="math-display">
+                $$S_{10} = \frac{10}{2}(3 + 39) = 5 \times 42 = 210$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Geometri:</strong> \(2, 6, 18, \dots\) (\(a = 2,\; r =
+                3\)). Cari \(U_4\) dan \(S_4\):
+              </p>
+              <div class="math-display">
+                $$U_4 = 2 \times 3^{4 - 1} = 2 \times 27 = 54
+                \qquad\text{dan}\qquad S_4 = \frac{2(3^4 - 1)}{3 - 1} =
+                \frac{2(80)}{2} = 80$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 5 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Barisan &amp; Deret Berhingga</h3>
+            </div>
+            <div class="mini-score" id="score-barisan">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="barisan">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="arit_un">
+              \(U_n\) Aritmetika
+            </button>
+            <button type="button" class="mode-pill" data-mode="arit_sn">
+              \(S_n\) Aritmetika
+            </button>
+            <button type="button" class="mode-pill" data-mode="geo_un">
+              \(U_n\) Geometri
+            </button>
+            <button type="button" class="mode-pill" data-mode="geo_sn">
+              \(S_n\) Geometri
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-barisan"></div>
+            <div class="calc-input-area" id="calc-input-barisan"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="barisan"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="barisan"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-barisan" hidden></div>
+          </div>
+
+          <!-- Alat Bantu Bebas: Hitung Un & Sn Sendiri -->
+          <div class="mini-tool">
+            <label for="seq-type"
+              ><strong>Coba angka sendiri:</strong> Hitung cepat \(U_n\) &amp;
+              \(S_n\)</label
+            >
+            <div class="mini-tool-grid">
+              <div class="mini-field">
+                <span class="mini-field-label">Jenis</span>
+                <select id="seq-type">
+                  <option value="arit">Aritmetika</option>
+                  <option value="geo">Geometri</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label">Awal (\(a\))</span>
+                <input type="number" id="seq-a" value="3" />
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label" id="seq-step-label"
+                  >Beda (\(b\))</span
+                >
+                <input type="number" id="seq-step" value="4" />
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label">Banyak (\(n\))</span>
+                <input type="number" id="seq-n" min="1" max="20" value="6" />
+              </div>
+              <button type="button" class="btn-tool" id="seq-calc-btn">
+                Hitung
+              </button>
+            </div>
+            <div class="mini-tool-out" id="seq-out"></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="fungsi">
+            &larr; Relasi &amp; Fungsi
+          </button>
+          <button type="button" class="btn-nav btn-quiz-go" data-goto="kuis">
+            Mulai KUIS (20 Soal) &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 6: KUIS GABUNGAN (20 SOAL)
+         10 SOAL CEPAT + 10 SOAL CERITA
+         ========================================== -->
+      <section class="tab-panel" id="panel-kuis" role="tabpanel" hidden>
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <span class="topic-pill">EVALUASI AKHIR &bull; ALJABAR</span>
+            <h2>KUIS GABUNGAN (20 SOAL)</h2>
+            <p>
+              Gabungan semua sesi aljabar: <strong>10 Soal Cepat</strong> untuk
+              ketelitian manipulasi &amp; <strong>10 Soal Cerita</strong> untuk
+              pemodelan masalah nyata. Angka selalu baru setiap kali diacak!
+            </p>
+
+            <div class="quiz-meta-bar">
+              <span class="meta-pill" id="bestScorePill"
+                >Skor Terbaik: Belum ada</span
+              >
+              <span class="meta-pill" id="answeredCountPill"
+                >Terjawab: 0 / 20</span
+              >
+              <button type="button" class="btn-regen" id="btnAcakUlangKuis">
+                &#x21bb; Paket Soal Baru
+              </button>
+            </div>
+          </div>
+
+          <form id="quizForm" novalidate>
+            <!-- Bagian A: 10 Soal Cepat -->
+            <div class="quiz-part-header">
+              <span class="part-badge">BAGIAN A</span>
+              <h3>10 Soal Cepat</h3>
+              <span class="part-range">No. 1 &ndash; 10</span>
+            </div>
+            <div class="quiz-list" id="quizCepatList"></div>
+
+            <!-- Bagian B: 10 Soal Cerita -->
+            <div class="quiz-part-header part-b">
+              <span class="part-badge badge-b">BAGIAN B</span>
+              <h3>10 Soal Cerita</h3>
+              <span class="part-range">No. 11 &ndash; 20</span>
+            </div>
+            <div class="quiz-list" id="quizCeritaList"></div>
+
+            <div class="quiz-footer">
+              <button type="submit" class="btn-submit-quiz" id="submitQuizBtn">
+                PERIKSA &amp; SIMPAN NILAI
+              </button>
+              <button
+                type="button"
+                class="btn-retake-quiz"
+                id="retakeQuizBtn"
+                hidden
+              >
+                ULANGI KUIS (SOAL BARU)
+              </button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="quizResultPanel" hidden></div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="barisan">
+            &larr; Kembali ke Sesi 5
+          </button>
+          <a href="menu.html" class="btn-nav btn-home">Kembali ke Menu Utama</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Notifikasi Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script defer src="aljabar.js"></script>
+  </body>
+</html>

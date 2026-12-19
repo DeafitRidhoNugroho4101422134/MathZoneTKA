@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geometri — MATHZONE</title>
+
+    <!-- Font UI & Font Pendukung Matematika -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX: Render Equation Pecahan Bertingkat, Akar, Pangkat, Sudut, & Matriks/Vektor -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="geometri.css" />
+
+    <!-- Penjaga cepat: wajib masuk lewat index.html -->
+    <script>
+      (function () {
+        try {
+          var sesi = JSON.parse(
+            localStorage.getItem("mathzone_session") || "null",
+          );
+          if (!sesi || !sesi.siswa_id || !sesi.token) {
+            window.location.replace("index.html?reason=required");
+          }
+        } catch (e) {
+          window.location.replace("index.html?reason=required");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Latar Belakang Bangun Datar Melayang -->
+    <div class="shapes-bg" aria-hidden="true">
+      <svg class="shape shape-triangle" viewBox="0 0 180 190">
+        <polygon points="22,95 148,25 152,172" class="shape-shadow" />
+        <polygon points="15,88 141,18 145,165" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-diamond" viewBox="0 0 210 180">
+        <polygon points="105,22 195,92 105,165 15,92" class="shape-shadow" />
+        <polygon points="105,10 195,80 105,153 15,80" class="shape-fill" />
+      </svg>
+      <svg class="shape shape-pentagon" viewBox="0 0 200 200">
+        <polygon
+          points="65,24 172,44 186,148 92,192 26,112"
+          class="shape-shadow"
+        />
+        <polygon
+          points="55,16 162,36 176,140 82,184 16,104"
+          class="shape-fill"
+        />
+      </svg>
+      <svg class="shape shape-circle" viewBox="0 0 190 190">
+        <circle cx="100" cy="100" r="76" class="shape-shadow" />
+        <circle cx="90" cy="90" r="76" class="shape-fill" />
+      </svg>
+    </div>
+
+    <!-- Header Navigasi Atas -->
+    <header class="top-bar">
+      <a href="menu.html" class="back-btn" aria-label="Kembali ke Menu Materi"
+        >&larr; Menu</a
+      >
+
+      <div class="brand-logo">
+        <span class="main-title">MATHZONE</span>
+        <span class="sub-title">TOPIK 03 &bull; GEOMETRI</span>
+      </div>
+
+      <div class="header-right">
+        <div
+          class="sync-status"
+          id="syncStatus"
+          title="Status koneksi ke Google Sheets"
+        >
+          <span class="sync-dot"></span>
+          <span id="syncText">Aktif</span>
+        </div>
+
+        <div class="student-chip">
+          <span class="student-avatar" id="studentAvatar" aria-hidden="true"
+            >M</span
+          >
+          <span class="student-name" id="studentNameText">Murid</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="page-wrapper">
+      <!-- Hero Ringkas -->
+      <section class="hero-card reveal">
+        <span class="topic-pill">MATERI POKOK 03</span>
+        <h1 class="page-title">GEOMETRI</h1>
+        <p class="hero-desc">
+          Pelajari 4 sesi inti geometri &amp; pengukuran lengkap dengan
+          kalkulator latihan berangka acak di tiap sesi, lalu taklukkan
+          <strong>KUIS 20 soal</strong> (10 cepat + 10 cerita).
+        </p>
+      </section>
+
+      <!-- Navigasi Tab Subbab (4 Sesi + 1 KUIS) -->
+      <nav
+        class="tab-nav reveal delay-1"
+        role="tablist"
+        aria-label="Pilih Subbab Geometri"
+      >
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          data-tab="objek"
+        >
+          <span class="tab-num">1</span>
+          <span class="tab-label">Objek Geometri</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="pythagoras"
+        >
+          <span class="tab-num">2</span>
+          <span class="tab-label">Pythagoras</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="sebangun"
+        >
+          <span class="tab-num">3</span>
+          <span class="tab-label">Kesebangunan</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="transformasi"
+        >
+          <span class="tab-num">4</span>
+          <span class="tab-label">Transformasi</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn tab-quiz"
+          role="tab"
+          aria-selected="false"
+          data-tab="kuis"
+        >
+          <span class="tab-num">&#9733;</span>
+          <span class="tab-label">KUIS (20)</span>
+        </button>
+      </nav>
+
+      <!-- ==========================================
+         TAB 1: OBJEK GEOMETRI & PENGUKURAN
+         ========================================== -->
+      <section class="tab-panel active" id="panel-objek" role="tabpanel">
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 1</span>
+            <h2>Objek Geometri &amp; Pengukuran</h2>
+            <p>
+              Ringkasan hubungan sudut, keliling &amp; luas bangun datar, serta
+              luas permukaan &amp; volume bangun ruang.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Sudut &amp; Garis</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  Berpenyiku: \(\angle A + \angle B = 90^\circ\)
+                </div>
+                <div class="math-row">
+                  Berpelurus: \(\angle A + \angle B = 180^\circ\)
+                </div>
+                <div class="math-row">
+                  Segitiga: \(\angle A + \angle B + \angle C = 180^\circ\)
+                </div>
+              </div>
+              <p class="concept-note">
+                Sudut yang <strong>bertolak belakang</strong> dan
+                <strong>sehadap</strong> selalu sama besar.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Bangun Datar</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  Persegi panjang: \(L = p \times l\), \(\;K = 2(p + l)\)
+                </div>
+                <div class="math-row">
+                  Segitiga: \(L = \frac{1}{2} \times a \times t\)
+                </div>
+                <div class="math-row">
+                  Trapesium: \(L = \frac{a + b}{2} \times t\)
+                </div>
+                <div class="math-row">
+                  Lingkaran: \(K = 2\pi r\), \(\;L = \pi r^2\)
+                </div>
+              </div>
+              <p class="concept-note">
+                Gunakan \(\pi = \frac{22}{7}\) jika jari-jari kelipatan \(7\),
+                atau \(\pi = 3{,}14\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Bangun Ruang Sisi Datar</h3>
+              <div class="math-list">
+                <div class="math-row">Kubus: \(V = s^3\), \(\;L_p = 6s^2\)</div>
+                <div class="math-row">
+                  Balok: \(V = p \times l \times t\), \(\;L_p = 2(pl + pt +
+                  lt)\)
+                </div>
+                <div class="math-row">
+                  Prisma: \(V = L_{\text{alas}} \times t\)
+                </div>
+                <div class="math-row">
+                  Limas: \(V = \frac{1}{3} \times L_{\text{alas}} \times t\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Bangun Ruang Sisi Lengkung</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  Tabung: \(V = \pi r^2 t\), \(\;L_p = 2\pi r(r + t)\)
+                </div>
+                <div class="math-row">
+                  Kerucut: \(V = \frac{1}{3}\pi r^2 t\), \(\;L_p = \pi r(r +
+                  s)\)
+                </div>
+                <div class="math-row">
+                  Bola: \(V = \frac{4}{3}\pi r^3\), \(\;L_p = 4\pi r^2\)
+                </div>
+              </div>
+              <p class="concept-note">
+                Pada kerucut, garis pelukis \(s = \sqrt{r^2 + t^2}\).
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Volume Tabung:</strong> Hitung volume tabung dengan \(r
+                = 7\text{ cm}\) dan \(t = 10\text{ cm}\):
+              </p>
+              <div class="math-display">
+                $$V = \pi r^2 t = \frac{22}{7} \times 7^2 \times 10 = 22 \times
+                7 \times 10 = 1.540\text{ cm}^3$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Sudut Segitiga:</strong> Jika \(\angle A = 50^\circ\)
+                dan \(\angle B = 65^\circ\), maka besar \(\angle C\):
+              </p>
+              <div class="math-display">
+                $$\angle C = 180^\circ - (50^\circ + 65^\circ) = 180^\circ -
+                115^\circ = 65^\circ$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 1 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Sudut, Bangun Datar &amp; Ruang</h3>
+            </div>
+            <div class="mini-score" id="score-objek">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="objek">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="sudut">
+              Sudut
+            </button>
+            <button type="button" class="mode-pill" data-mode="datar">
+              Bangun Datar
+            </button>
+            <button type="button" class="mode-pill" data-mode="ruang">
+              Bangun Ruang
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-objek"></div>
+            <div class="calc-input-area" id="calc-input-objek"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="objek"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="objek"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-objek" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-next" data-goto="pythagoras">
+            Lanjut: Pythagoras &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 2: TEOREMA PYTHAGORAS
+         ========================================== -->
+      <section class="tab-panel" id="panel-pythagoras" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 2</span>
+            <h2>Teorema Pythagoras</h2>
+            <p>
+              Menghitung panjang sisi segitiga siku-siku, mengenali tripel
+              Pythagoras, jenis segitiga, dan penerapan kontekstual.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Rumus Dasar</h3>
+              <p>
+                Pada segitiga siku-siku dengan sisi siku-siku \(a, b\) dan sisi
+                miring (hipotenusa) \(c\):
+              </p>
+              <div class="math-block">$$c^2 = a^2 + b^2$$</div>
+              <div class="math-list">
+                <div class="math-row">\(c = \sqrt{a^2 + b^2}\)</div>
+                <div class="math-row">
+                  \(a = \sqrt{c^2 - b^2}\) &nbsp;|&nbsp; \(b = \sqrt{c^2 -
+                  a^2}\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Tripel Pythagoras Populer</h3>
+              <p>
+                Hafalkan 4 pola utama beserta kelipatannya agar hemat waktu:
+              </p>
+              <div class="math-list">
+                <div class="math-row">
+                  \((3,\; 4,\; 5) \;\rightarrow\; (6,\; 8,\; 10),\; (9,\; 12,\;
+                  15)\)
+                </div>
+                <div class="math-row">
+                  \((5,\; 12,\; 13) \;\rightarrow\; (10,\; 24,\; 26)\)
+                </div>
+                <div class="math-row">
+                  \((7,\; 24,\; 25) \quad\text{dan}\quad (8,\; 15,\; 17)\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Menentukan Jenis Segitiga</h3>
+              <p>
+                Urutkan sisi dengan \(c\) sebagai sisi
+                <strong>terpanjang</strong>:
+              </p>
+              <div class="math-list">
+                <div class="math-row">
+                  \(c^2 = a^2 + b^2\) : Segitiga <strong>siku-siku</strong>
+                </div>
+                <div class="math-row">
+                  \(c^2 \lt a^2 + b^2\) : Segitiga <strong>lancip</strong>
+                </div>
+                <div class="math-row">
+                  \(c^2 \gt a^2 + b^2\) : Segitiga <strong>tumpul</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Diagonal &amp; Aplikasi</h3>
+              <div class="math-list">
+                <div class="math-row">Diagonal persegi: \(d = s\sqrt{2}\)</div>
+                <div class="math-row">
+                  Diagonal ruang kubus: \(d_r = s\sqrt{3}\)
+                </div>
+                <div class="math-row">
+                  Diagonal ruang balok: \(d_r = \sqrt{p^2 + l^2 + t^2}\)
+                </div>
+              </div>
+              <p class="concept-note">
+                Sering muncul pada soal tangga bersandar, tali layangan, dan
+                arah mata angin.
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Tangga Bersandar:</strong> Panjang tangga \(13\text{
+                m}\), jarak ujung bawah ke dinding \(5\text{ m}\). Tinggi ujung
+                atas tangga:
+              </p>
+              <div class="math-display">
+                $$t = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} =
+                12\text{ m}$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Cek Jenis Segitiga:</strong> Sisi \(6\text{ cm},\;
+                8\text{ cm},\; 11\text{ cm}\):
+              </p>
+              <div class="math-display">
+                $$11^2 = 121 \quad\text{vs}\quad 6^2 + 8^2 = 36 + 64 = 100
+                \implies 121 \gt 100 \text{ (tumpul)}$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 2 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Teorema Pythagoras</h3>
+            </div>
+            <div class="mini-score" id="score-pythagoras">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="pythagoras">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="miring">
+              Sisi Miring
+            </button>
+            <button type="button" class="mode-pill" data-mode="tegak">
+              Sisi Siku
+            </button>
+            <button type="button" class="mode-pill" data-mode="jenis">
+              Jenis Segitiga
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-pythagoras"></div>
+            <div class="calc-input-area" id="calc-input-pythagoras"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="pythagoras"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="pythagoras"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-pythagoras" hidden></div>
+          </div>
+
+          <!-- Alat Bantu Bebas: Hitung Sisi Pythagoras Sendiri -->
+          <div class="mini-tool">
+            <label for="pyth-mode"
+              ><strong>Coba angka sendiri:</strong> Hitung cepat sisi segitiga
+              siku-siku</label
+            >
+            <div class="mini-tool-grid">
+              <div class="mini-field">
+                <span class="mini-field-label">Cari</span>
+                <select id="pyth-mode">
+                  <option value="c">Sisi miring (c)</option>
+                  <option value="a">Sisi siku (a)</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label" id="pyth-l1">Sisi \(a\)</span>
+                <input
+                  type="number"
+                  id="pyth-v1"
+                  min="1"
+                  step="any"
+                  value="6"
+                />
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label" id="pyth-l2">Sisi \(b\)</span>
+                <input
+                  type="number"
+                  id="pyth-v2"
+                  min="1"
+                  step="any"
+                  value="8"
+                />
+              </div>
+              <button type="button" class="btn-tool" id="pyth-calc-btn">
+                Hitung
+              </button>
+            </div>
+            <div class="mini-tool-out" id="pyth-out"></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="objek">
+            &larr; Objek Geometri
+          </button>
+          <button type="button" class="btn-nav btn-next" data-goto="sebangun">
+            Lanjut: Kesebangunan &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 3: KESEBANGUNAN & KEKONGRUENAN
+         ========================================== -->
+      <section class="tab-panel" id="panel-sebangun" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 3</span>
+            <h2>Kesebangunan &amp; Kekongruenan</h2>
+            <p>
+              Membandingkan sisi-sisi bersesuaian pada bangun datar sebangun,
+              segitiga sejajar, dan soal bayangan atau foto.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Syarat Sebangun (\(\sim\))</h3>
+              <p>
+                Dua bangun datar dikatakan <strong>sebangun</strong> jika
+                memenuhi dua syarat:
+              </p>
+              <ol class="step-list">
+                <li>
+                  Sudut-sudut yang bersesuaian <strong>sama besar</strong>.
+                </li>
+                <li>
+                  Perbandingan sisi-sisi yang bersesuaian
+                  <strong>senilai</strong>.
+                </li>
+              </ol>
+              <p class="concept-note">
+                Jika bentuk dan ukurannya <strong>persis sama</strong>, disebut
+                <strong>kongruen (\(\cong\))</strong>.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Perbandingan Sisi</h3>
+              <p>
+                Jika \(\triangle ABC \sim \triangle PQR\), berlaku perbandingan
+                tetap:
+              </p>
+              <div class="math-block">
+                $$\frac{AB}{PQ} = \frac{BC}{QR} = \frac{AC}{PR}$$
+              </div>
+              <p class="concept-note">
+                Gunakan kali silang untuk menemukan sisi yang dicari.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Segitiga dengan Garis Sejajar</h3>
+              <p>
+                Jika \(DE \parallel BC\) memotong sisi \(AB\) dan \(AC\) pada
+                \(\triangle ABC\):
+              </p>
+              <div class="math-block">
+                $$\frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC}$$
+              </div>
+              <p class="concept-note">
+                Hati-hati: penyebutnya adalah sisi <strong>utuh</strong> \(AB =
+                AD + DB\), bukan \(DB\).
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Aplikasi Bayangan &amp; Foto</h3>
+              <div class="math-block">
+                $$\frac{\text{Tinggi Benda}}{\text{Tinggi Tiang}} =
+                \frac{\text{Bayangan Benda}}{\text{Bayangan Tiang}}$$
+              </div>
+              <div class="math-block">
+                $$\frac{\text{Lebar Foto}}{\text{Lebar Bingkai}} =
+                \frac{\text{Panjang Foto}}{\text{Panjang Bingkai}}$$
+              </div>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Bayangan Tiang:</strong> Tongkat \(1{,}5\text{ m}\)
+                berbayangan \(2\text{ m}\), sedangkan tiang berbayangan
+                \(8\text{ m}\):
+              </p>
+              <div class="math-display">
+                $$\frac{1{,}5}{t} = \frac{2}{8} \implies t = \frac{1{,}5 \times
+                8}{2} = \frac{12}{2} = 6\text{ m}$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Garis Sejajar:</strong> Pada \(\triangle ABC\) dengan
+                \(DE \parallel BC\), \(AD = 4\text{ cm}\), \(DB = 2\text{ cm}\)
+                (\(AB = 6\text{ cm}\)), dan \(DE = 8\text{ cm}\):
+              </p>
+              <div class="math-display">
+                $$\frac{4}{6} = \frac{8}{BC} \implies BC = \frac{6 \times 8}{4}
+                = 12\text{ cm}$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 3 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Kesebangunan</h3>
+            </div>
+            <div class="mini-score" id="score-sebangun">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="sebangun">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="bangun">
+              Bangun Datar
+            </button>
+            <button type="button" class="mode-pill" data-mode="segitiga">
+              Segitiga Sejajar
+            </button>
+            <button type="button" class="mode-pill" data-mode="bayangan">
+              Bayangan
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-sebangun"></div>
+            <div class="calc-input-area" id="calc-input-sebangun"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="sebangun"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="sebangun"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-sebangun" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="pythagoras">
+            &larr; Pythagoras
+          </button>
+          <button
+            type="button"
+            class="btn-nav btn-next"
+            data-goto="transformasi"
+          >
+            Lanjut: Transformasi &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 4: TRANSFORMASI TUNGGAL
+         ========================================== -->
+      <section class="tab-panel" id="panel-transformasi" role="tabpanel" hidden>
+        <div class="section-card">
+          <div class="section-head">
+            <span class="sesi-badge">SESI 4</span>
+            <h2>Transformasi Tunggal</h2>
+            <p>
+              Rumus cepat menentukan koordinat bayangan \(A'(x', y')\) untuk
+              refleksi, translasi, rotasi, dan dilatasi.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-box">
+              <h3>1. Refleksi (Pencerminan)</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  Sumbu-\(x\) : \((x, y) \mapsto (x,\; -y)\)
+                </div>
+                <div class="math-row">
+                  Sumbu-\(y\) : \((x, y) \mapsto (-x,\; y)\)
+                </div>
+                <div class="math-row">
+                  Garis \(y = x\) : \((x, y) \mapsto (y,\; x)\)
+                </div>
+                <div class="math-row">
+                  Garis \(y = -x\) : \((x, y) \mapsto (-y,\; -x)\)
+                </div>
+                <div class="math-row">
+                  \(x = h \mapsto (2h - x,\; y)\) &nbsp;|&nbsp; \(y = k \mapsto
+                  (x,\; 2k - y)\)
+                </div>
+              </div>
+            </article>
+
+            <article class="concept-box">
+              <h3>2. Translasi (Pergeseran)</h3>
+              <p>
+                Geser titik sejauh vektor \(T = \begin{pmatrix} a \\ b
+                \end{pmatrix}\):
+              </p>
+              <div class="math-block">
+                $$(x, y) \xrightarrow{T = \binom{a}{b}} (x + a,\; y + b)$$
+              </div>
+              <p class="concept-note">
+                \(a \gt 0\) kanan, \(a \lt 0\) kiri; \(b \gt 0\) atas, \(b \lt
+                0\) bawah.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>3. Rotasi (Pusat \(O(0, 0)\))</h3>
+              <div class="math-list">
+                <div class="math-row">
+                  \(+90^\circ\) (berlawanan jarum jam): \((-y,\; x)\)
+                </div>
+                <div class="math-row">
+                  \(-90^\circ\) (searah jarum jam): \((y,\; -x)\)
+                </div>
+                <div class="math-row">
+                  \(\pm 180^\circ\) (setengah putaran): \((-x,\; -y)\)
+                </div>
+              </div>
+              <p class="concept-note">
+                Arah positif (\(+\)) = berlawanan arah jarum jam.
+              </p>
+            </article>
+
+            <article class="concept-box">
+              <h3>4. Dilatasi (Pusat \(O(0, 0)\))</h3>
+              <p>Perbesaran atau pengecilan dengan faktor skala \(k\):</p>
+              <div class="math-block">
+                $$(x, y) \xrightarrow{[O,\; k]} (kx,\; ky)$$
+              </div>
+              <p class="concept-note">
+                \(|k| \gt 1\) memperbesar ukuran, \(0 \lt |k| \lt 1\)
+                memperkecil.
+              </p>
+            </article>
+          </div>
+
+          <div class="example-box">
+            <span class="example-tag">CONTOH CEPAT</span>
+            <div class="example-item">
+              <p>
+                <strong>Refleksi &amp; Rotasi:</strong> Titik \(A(3, -5)\)
+                dicerminkan ke sumbu-\(x\) dan diputar \(+90^\circ\) terhadap
+                \(O(0,0)\):
+              </p>
+              <div class="math-display">
+                $$\text{Refleksi sumbu-}x:\; (3, -5) \mapsto (3, 5)
+                \qquad|\qquad \text{Rotasi } +90^\circ:\; (3, -5) \mapsto (5,
+                3)$$
+              </div>
+            </div>
+            <div class="example-item">
+              <p>
+                <strong>Translasi &amp; Dilatasi:</strong> Titik \(B(-2, 4)\)
+                ditranslasi \(T = \begin{pmatrix} 5 \\ -3 \end{pmatrix}\) atau
+                didilatasi \([O, 3]\):
+              </p>
+              <div class="math-display">
+                $$B + T = (-2 + 5,\; 4 - 3) = (3, 1) \qquad|\qquad [O, 3]:\; (-2
+                \times 3,\; 4 \times 3) = (-6, 12)$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Latihan Sesi 4 -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <span class="calc-tag">KALKULATOR LATIHAN</span>
+              <h3>Uji Transformasi Koordinat</h3>
+            </div>
+            <div class="mini-score" id="score-transformasi">Benar: 0 / 0</div>
+          </div>
+
+          <div class="mode-pills" data-panel="transformasi">
+            <button type="button" class="mode-pill active" data-mode="semua">
+              Semua Acak
+            </button>
+            <button type="button" class="mode-pill" data-mode="refleksi">
+              Refleksi
+            </button>
+            <button type="button" class="mode-pill" data-mode="translasi">
+              Translasi
+            </button>
+            <button type="button" class="mode-pill" data-mode="rotasi">
+              Rotasi
+            </button>
+            <button type="button" class="mode-pill" data-mode="dilatasi">
+              Dilatasi
+            </button>
+          </div>
+
+          <div class="calc-stage">
+            <div class="calc-question" id="calc-q-transformasi"></div>
+            <div class="calc-input-area" id="calc-input-transformasi"></div>
+
+            <div class="calc-actions">
+              <button
+                type="button"
+                class="btn-check"
+                data-action="check"
+                data-panel="transformasi"
+              >
+                Cek Jawaban
+              </button>
+              <button
+                type="button"
+                class="btn-random"
+                data-action="new"
+                data-panel="transformasi"
+              >
+                &#x21bb; Acak Angka Baru
+              </button>
+            </div>
+
+            <div class="calc-feedback" id="calc-fb-transformasi" hidden></div>
+          </div>
+
+          <!-- Alat Bantu Bebas: Simulator Visual Transformasi Koordinat -->
+          <div class="mini-tool">
+            <label for="trans-type"
+              ><strong>Simulator Visual:</strong> Lihat letak titik \(A\) dan
+              bayangan \(A'\) di bidang Cartesius</label
+            >
+            <div class="mini-tool-grid">
+              <div class="mini-field">
+                <span class="mini-field-label">Titik \(x\)</span>
+                <input type="number" id="trans-x" min="-6" max="6" value="2" />
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label">Titik \(y\)</span>
+                <input type="number" id="trans-y" min="-6" max="6" value="3" />
+              </div>
+              <div class="mini-field">
+                <span class="mini-field-label">Transformasi</span>
+                <select id="trans-type">
+                  <option value="ref_x">Refleksi sumbu-x</option>
+                  <option value="ref_y">Refleksi sumbu-y</option>
+                  <option value="ref_yx">Refleksi garis y = x</option>
+                  <option value="trans">Translasi (a, b)</option>
+                  <option value="rot_p90">Rotasi +90° (O)</option>
+                  <option value="rot_m90">Rotasi -90° (O)</option>
+                  <option value="rot_180">Rotasi 180° (O)</option>
+                  <option value="dil">Dilatasi [O, k]</option>
+                </select>
+              </div>
+              <div class="mini-field" id="trans-p1-wrap" hidden>
+                <span class="mini-field-label" id="trans-p1-label">\(a\)</span>
+                <input type="number" id="trans-p1" min="-5" max="5" value="2" />
+              </div>
+              <div class="mini-field" id="trans-p2-wrap" hidden>
+                <span class="mini-field-label">\(b\)</span>
+                <input
+                  type="number"
+                  id="trans-p2"
+                  min="-5"
+                  max="5"
+                  value="-3"
+                />
+              </div>
+              <button type="button" class="btn-tool" id="trans-sim-btn">
+                Gambar
+              </button>
+            </div>
+            <div class="trans-sim-stage">
+              <svg
+                id="trans-svg"
+                viewBox="0 0 280 280"
+                class="coord-svg"
+                role="img"
+                aria-label="Grafik koordinat titik A dan bayangan A'"
+              ></svg>
+              <div class="mini-tool-out" id="trans-out"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button type="button" class="btn-nav btn-prev" data-goto="sebangun">
+            &larr; Kesebangunan
+          </button>
+          <button type="button" class="btn-nav btn-quiz-go" data-goto="kuis">
+            Mulai KUIS (20 Soal) &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+         TAB 5: KUIS GABUNGAN (20 SOAL)
+         10 SOAL CEPAT + 10 SOAL CERITA
+         ========================================== -->
+      <section class="tab-panel" id="panel-kuis" role="tabpanel" hidden>
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <span class="topic-pill">EVALUASI AKHIR &bull; GEOMETRI</span>
+            <h2>KUIS GABUNGAN (20 SOAL)</h2>
+            <p>
+              Gabungan semua sesi geometri: <strong>10 Soal Cepat</strong> untuk
+              ketelitian rumus &amp; <strong>10 Soal Cerita</strong> untuk
+              penerapan kontekstual. Angka selalu baru setiap kali diacak!
+            </p>
+
+            <div class="quiz-meta-bar">
+              <span class="meta-pill" id="bestScorePill"
+                >Skor Terbaik: Belum ada</span
+              >
+              <span class="meta-pill" id="answeredCountPill"
+                >Terjawab: 0 / 20</span
+              >
+              <button type="button" class="btn-regen" id="btnAcakUlangKuis">
+                &#x21bb; Paket Soal Baru
+              </button>
+            </div>
+          </div>
+
+          <form id="quizForm" novalidate>
+            <!-- Bagian A: 10 Soal Cepat -->
+            <div class="quiz-part-header">
+              <span class="part-badge">BAGIAN A</span>
+              <h3>10 Soal Cepat</h3>
+              <span class="part-range">No. 1 &ndash; 10</span>
+            </div>
+            <div class="quiz-list" id="quizCepatList"></div>
+
+            <!-- Bagian B: 10 Soal Cerita -->
+            <div class="quiz-part-header part-b">
+              <span class="part-badge badge-b">BAGIAN B</span>
+              <h3>10 Soal Cerita</h3>
+              <span class="part-range">No. 11 &ndash; 20</span>
+            </div>
+            <div class="quiz-list" id="quizCeritaList"></div>
+
+            <div class="quiz-footer">
+              <button type="submit" class="btn-submit-quiz" id="submitQuizBtn">
+                PERIKSA &amp; SIMPAN NILAI
+              </button>
+              <button
+                type="button"
+                class="btn-retake-quiz"
+                id="retakeQuizBtn"
+                hidden
+              >
+                ULANGI KUIS (SOAL BARU)
+              </button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="quizResultPanel" hidden></div>
+        </div>
+
+        <div class="panel-nav">
+          <button
+            type="button"
+            class="btn-nav btn-prev"
+            data-goto="transformasi"
+          >
+            &larr; Kembali ke Sesi 4
+          </button>
+          <a href="menu.html" class="btn-nav btn-home">Kembali ke Menu Utama</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Notifikasi Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script defer src="geometri.js"></script>
+  </body>
+</html>
