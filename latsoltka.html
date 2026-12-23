@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal TKA | MATHZONE</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX untuk render rumus matematika -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    ></script>
+
+    <link rel="stylesheet" href="latsoltka.css" />
+  </head>
+  <body>
+    <!-- Header Atas -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="menu.html" class="back-btn">&larr; Menu Utama</a>
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span>MATHZONE &middot; Latihan TKA</span>
+        </div>
+        <div class="user-pill" id="userPill">Mode Terbimbing</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero Ringkas -->
+      <section class="hero-card">
+        <div class="hero-text">
+          <span class="hero-chip"
+            >SIMULASI KELAS 9 &bull; TANPA CATAT NILAI</span
+          >
+          <h1>Latihan Soal TKA Matematika</h1>
+          <p>
+            Pilih materi yang baru selesai dipelajari. Setiap materi berisi
+            <strong>7 soal penalaran</strong> (Pilihan Ganda, PGK, dan
+            Benar/Salah) lengkap dengan pembahasan langkah demi langkah.
+          </p>
+        </div>
+        <div class="timer-box">
+          <div class="timer-label">Timer Opsional (17:30)</div>
+          <div class="timer-display" id="timerDisplay">17:30</div>
+          <div class="timer-actions">
+            <button type="button" class="btn-mini primary" id="timerToggleBtn">
+              Mulai
+            </button>
+            <button type="button" class="btn-mini" id="timerResetBtn">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4 Materi -->
+      <nav class="domain-tabs" role="tablist" aria-label="Pilih Materi TKA">
+        <button
+          type="button"
+          class="domain-tab active"
+          data-domain="bilangan"
+          role="tab"
+        >
+          <span class="tab-num">01</span>
+          <span class="tab-label">Bilangan</span>
+          <span class="tab-progress" id="prog-bilangan">0/7</span>
+        </button>
+        <button
+          type="button"
+          class="domain-tab"
+          data-domain="aljabar"
+          role="tab"
+        >
+          <span class="tab-num">02</span>
+          <span class="tab-label">Aljabar</span>
+          <span class="tab-progress" id="prog-aljabar">0/7</span>
+        </button>
+        <button
+          type="button"
+          class="domain-tab"
+          data-domain="geometri"
+          role="tab"
+        >
+          <span class="tab-num">03</span>
+          <span class="tab-label">Geometri</span>
+          <span class="tab-progress" id="prog-geometri">0/7</span>
+        </button>
+        <button
+          type="button"
+          class="domain-tab"
+          data-domain="peluang"
+          role="tab"
+        >
+          <span class="tab-num">04</span>
+          <span class="tab-label">Data &amp; Peluang</span>
+          <span class="tab-progress" id="prog-peluang">0/7</span>
+        </button>
+      </nav>
+
+      <!-- Toolbar Kontrol -->
+      <section class="toolbar">
+        <div
+          class="q-nav"
+          id="questionNav"
+          aria-label="Navigasi nomor soal"
+        ></div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-ghost" id="toggleViewBtn">
+            Tampil Semua
+          </button>
+          <button type="button" class="btn-ghost" id="revealAllBtn">
+            Buka Pembahasan
+          </button>
+          <button type="button" class="btn-ghost" id="clearDomainBtn">
+            Reset Jawaban
+          </button>
+          <button type="button" class="btn-ghost accent" id="regenDomainBtn">
+            &#8635; Acak Angka Baru
+          </button>
+        </div>
+      </section>
+
+      <!-- Area Soal -->
+      <section id="questionsContainer" class="questions-container"></section>
+
+      <!-- Navigasi Bawah (Mode 1 Soal per Layar) -->
+      <section class="step-footer" id="stepFooter">
+        <button type="button" class="btn-nav" id="prevBtn">
+          &larr; Sebelumnya
+        </button>
+        <button type="button" class="btn-summary" id="showSummaryBtn">
+          Lihat Ringkasan Materi
+        </button>
+        <button type="button" class="btn-nav primary" id="nextBtn">
+          Selanjutnya &rarr;
+        </button>
+      </section>
+
+      <!-- Kartu Ringkasan Sesi (Lokal saja, tidak dikirim ke server) -->
+      <section
+        id="summaryCard"
+        class="summary-card hidden"
+        aria-live="polite"
+      ></section>
+    </main>
+
+    <script src="latsoltka.js"></script>
+  </body>
+</html>
